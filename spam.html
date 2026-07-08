@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpamGuard</title>
+  <style>
+    :root{
+      --bg:#f6f9ff;
+      --card:rgba(255,255,255,.88);
+      --card2:#ffffff;
+      --text:#122033;
+      --muted:#64748b;
+      --line:#dde7f3;
+      --blue:#4f7cff;
+      --blue2:#7aa2ff;
+      --cyan:#41c9c5;
+      --green:#2fbf71;
+      --red:#ef6b73;
+      --shadow:0 16px 40px rgba(18,32,51,.08);
+      --soft:0 10px 24px rgba(79,124,255,.12);
+      --r:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(79,124,255,.11), transparent 24%),
+        radial-gradient(circle at 85% 15%, rgba(65,201,197,.10), transparent 22%),
+        linear-gradient(180deg,#f9fbff 0%, #f3f7ff 100%);
+      color:var(--text);
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 28px));margin:0 auto}
+    .topbar{
+      position:sticky;top:0;z-index:20;
+      backdrop-filter:blur(16px);
+      background:rgba(246,249,255,.82);
+      border-bottom:1px solid rgba(221,231,243,.85)
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.03em}
+    .logo{
+      width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+      color:#fff;background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:var(--soft)
+    }
+    .links{display:flex;flex-wrap:wrap;gap:8px}
+    .links a{
+      padding:10px 14px;border-radius:999px;border:1px solid transparent;color:var(--muted);
+      transition:.22s ease;font-weight:600
+    }
+    .links a:hover{background:#fff;border-color:var(--line);box-shadow:var(--shadow);color:var(--text);transform:translateY(-1px)}
+    .hero{padding:28px 0 18px}
+    .grid{display:grid;grid-template-columns:1.18fr .82fr;gap:18px}
+    .card{
+      background:var(--card);border:1px solid rgba(221,231,243,.9);border-radius:var(--r);
+      box-shadow:var(--shadow);backdrop-filter:blur(10px)
+    }
+    .hero-left{padding:28px;overflow:hidden;position:relative}
+    .hero-left:before,.hero-left:after{
+      content:"";position:absolute;border-radius:50%;pointer-events:none;opacity:.32;filter:blur(24px)
+    }
+    .hero-left:before{width:180px;height:180px;background:rgba(79,124,255,.22);right:-50px;top:-30px}
+    .hero-left:after{width:220px;height:220px;background:rgba(65,201,197,.18);right:20px;bottom:-120px}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;
+      background:#eef4ff;border:1px solid #dbe6ff;color:#3457e5;font-weight:700;font-size:.88rem
+    }
+    h1{margin:14px 0 12px;font-size:clamp(2.1rem,4.5vw,4.2rem);line-height:.98;letter-spacing:-.06em;max-width:12ch}
+    .lead{margin:0;color:var(--muted);line-height:1.75;font-size:1.03rem;max-width:60ch}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .btn{
+      border:0;border-radius:999px;padding:13px 18px;font-weight:700;cursor:pointer;transition:.22s ease;
+      display:inline-flex;align-items:center;gap:10px;position:relative;overflow:hidden
+    }
+    .btn:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 0%,rgba(255,255,255,.45) 35%,transparent 70%);transform:translateX(-120%);transition:.7s ease}
+    .btn:hover:before{transform:translateX(120%)}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(79,124,255,.16)}
+    .primary{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff}
+    .soft{background:#fff;color:var(--text);border:1px solid var(--line)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .stat{padding:16px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+    .stat .k{color:var(--muted);font-size:.88rem}
+    .stat .v{margin-top:7px;font-size:1.45rem;font-weight:800;letter-spacing:-.04em}
+    .side{padding:18px}
+    .side h3,.panel h3{margin:0 0 8px;font-size:1.1rem}
+    .side p,.panel p{margin:0;color:var(--muted);line-height:1.7}
+    .mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+    .mini div{padding:14px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+    .mini strong{display:block;margin-bottom:3px}
+    .main{padding:0 0 34px}
+    .section{padding:22px}
+    .section + .section{margin-top:16px}
+    .title-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+    .section h2{margin:0;font-size:1.35rem;letter-spacing:-.04em}
+    .pill{padding:8px 12px;border-radius:999px;background:#eef9f8;border:1px solid #d5f4f1;color:#1e7f7a;font-weight:700;font-size:.87rem}
+    .two{display:grid;grid-template-columns:1.04fr .96fr;gap:16px}
+    textarea{
+      width:100%;min-height:176px;resize:vertical;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--text);
+      padding:16px;font-size:1rem;line-height:1.65;outline:none;transition:.2s ease
+    }
+    textarea:focus{border-color:#a6bcff;box-shadow:0 0 0 4px rgba(79,124,255,.12)}
+    .samples{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .sample{
+      border:1px solid var(--line);background:#fff;color:var(--text);padding:10px 14px;border-radius:999px;cursor:pointer;
+      font-weight:700;transition:.2s ease;position:relative;overflow:hidden
+    }
+    .sample:hover{transform:translateY(-2px);box-shadow:var(--shadow);background:#fbfdff;border-color:#cfdcf0}
+    .result{
+      border-radius:22px;padding:18px;border:1px solid var(--line);background:linear-gradient(180deg,#fff,#f9fbff);height:100%
+    }
+    .result.spam{background:linear-gradient(180deg,#fff1f2,#fff8f8);border-color:#f7c8cd}
+    .result.ham{background:linear-gradient(180deg,#effdf4,#f8fff9);border-color:#c7ead2}
+    .rhead{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .rtitle{font-size:1.7rem;font-weight:900;letter-spacing:-.05em;margin:8px 0 6px}
+    .confidence{min-width:140px;text-align:right;padding:13px 15px;border-radius:18px;background:#f8fbff;border:1px solid var(--line)}
+    .confidence .l{color:var(--muted);font-size:.86rem}
+    .confidence .v{font-size:1.55rem;font-weight:900;letter-spacing:-.04em;margin-top:2px}
+    .bar{height:13px;margin-top:16px;border-radius:999px;background:#edf2f8;border:1px solid var(--line);overflow:hidden}
+    .fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--blue),#8b5cf6);transition:width .35s ease}
+    .msg{margin-top:12px;color:var(--muted);line-height:1.7}
+    .error{margin-top:12px;padding:13px 14px;border-radius:16px;background:#fff2f2;border:1px solid #f6c8cd;color:#be123c;display:none;line-height:1.6}
+    .reasons{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .reason{padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700}
+    .reason.spam{background:#ffe4e8;color:#b42336}
+    .reason.ham{background:#def7e8;color:#1d7a4b}
+    .history{display:grid;gap:10px;margin-top:12px}
+    .item{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;justify-content:space-between;gap:14px;align-items:start;transition:.2s ease}
+    .item:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#cddcf0}
+    .item small{display:block;color:var(--muted);margin-top:5px;line-height:1.5}
+    .tag{white-space:nowrap;padding:8px 12px;border-radius:999px;font-weight:800;font-size:.87rem;align-self:center}
+    .spamTag{background:#ffe4e8;color:#b42336}
+    .hamTag{background:#def7e8;color:#1d7a4b}
+    .footer{padding:12px 0 30px;color:var(--muted);font-size:.92rem}
+    .fade{animation:fade .35s ease both}
+    @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    @media (max-width: 960px){
+      .grid,.two,.stats,.mini{grid-template-columns:1fr}
+      .nav{flex-direction:column;align-items:flex-start}
+      .hero-left{padding:22px}
+      .section{padding:18px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <div class="brand"><div class="logo">SG</div><div>SpamGuard</div></div>
+      <div class="links">
+        <a href="#home">Home</a>
+        <a href="#detect">Detect</a>
+        <a href="#history">History</a>
+        <a href="#about">About</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="home">
+      <div class="grid">
+        <div class="card hero-left fade">
+          <div class="badge">Soft UI &bull; FastAPI Connected &bull; Hybrid Model</div>
+          <h1>Spam detection made clean and fast.</h1>
+          <p class="lead">Check SMS scam messages, OTP frauds, betting scams, and promotional spam with a trained ML model and a rule-based backend.</p>
+          <div class="actions">
+            <a href="#detect" class="btn primary">Open Detector</a>
+            <a href="#history" class="btn soft">View History</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="k">Model</div><div class="v">Hybrid</div></div>
+            <div class="stat"><div class="k">Accuracy</div><div class="v">~98%</div></div>
+            <div class="stat"><div class="k">Dataset</div><div class="v">UCI SMS</div></div>
+          </div>
+        </div>
+        <aside class="card side fade">
+          <h3>How it works</h3>
+          <p>Your message is sent to the FastAPI backend. It cleans the text, runs it through the trained model, blends with scam detection rules, and returns the result instantly.</p>
+          <div class="mini">
+            <div><strong>Frontend</strong><span>HTML + CSS + JS</span></div>
+            <div><strong>Backend</strong><span>FastAPI /predict</span></div>
+            <div><strong>Model</strong><span>Logistic Regression</span></div>
+            <div><strong>Rules</strong><span> Keyword + Regex</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="main">
+      <article class="card section fade" id="detect">
+        <div class="title-row">
+          <div><div class="pill">Spam Detector</div><h2 style="margin-top:10px;">Test a message instantly</h2></div>
+          <div class="pill">API: http://127.0.0.1:8000</div>
+        </div>
+        <div class="two">
+          <div>
+            <label for="message" style="display:block;font-weight:800;margin-bottom:10px;">Message</label>
+            <textarea id="message" placeholder="Type or paste a message here..."></textarea>
+            <div style="margin-top:12px;color:var(--muted);font-size:.95rem;">Sample messages</div>
+            <div class="samples">
+              <button class="sample" data-sample="URGENT! Your bank account is blocked. Verify OTP 847291 immediately to avoid suspension. Click now.">OTP scam</button>
+              <button class="sample" data-sample="Congratulations! You won a free iPhone. Click now to claim your prize.">Prize scam</button>
+              <button class="sample" data-sample="Hey bro, are you coming to class tomorrow?">Normal chat</button>
+              <button class="sample" data-sample="You won 1 crore from 1XBET. Withdraw your reward now.">Betting scam</button>
+            </div>
+            <div class="actions" style="margin-top:14px;">
+              <button class="btn primary" id="checkBtn">Check Spam</button>
+              <button class="btn soft" id="clearBtn">Clear</button>
+            </div>
+            <div class="error" id="errorBox"></div>
+          </div>
+
+          <div class="result" id="resultCard">
+            <div class="rhead">
+              <div>
+                <div class="badge" id="resultBadge">Waiting</div>
+                <div class="rtitle" id="resultTitle">No prediction yet</div>
+                <div class="msg" id="resultText">Your result will appear here after you press the button.</div>
+              </div>
+              <div class="confidence">
+                <div class="l">Confidence</div>
+                <div class="v" id="confidenceValue">—</div>
+              </div>
+            </div>
+            <div class="bar"><div class="fill" id="progressBar"></div></div>
+            <div class="reasons" id="reasonsList"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card section fade" id="history">
+        <div class="title-row">
+          <div><div class="pill">History</div><h2 style="margin-top:10px;">Recent checks</h2></div>
+          <button class="btn soft" id="clearHistoryBtn">Clear history</button>
+        </div>
+        <div class="history" id="historyList"></div>
+        <div class="msg" id="historyEmpty">No history yet. Check a message to start.</div>
+      </article>
+
+      <article class="card section fade" id="about">
+        <div class="title-row"><div><div class="pill">About</div><h2 style="margin-top:10px;">Project overview</h2></div></div>
+        <div class="two">
+          <div class="panel" style="padding:18px;background:#fff;border:1px solid var(--line);border-radius:20px;">
+            <h3>Architecture</h3>
+            <p>spam.html is the frontend, api.py is the backend. The ML model (Logistic Regression + TF-IDF) is blended with keyword and regex rules for better accuracy on modern scam messages.</p>
+          </div>
+          <div class="panel" style="padding:18px;background:#fff;border:1px solid var(--line);border-radius:20px;">
+            <h3>Dataset</h3>
+            <p>Trained on the UCI SMS Spam Collection dataset — 5,572 messages with 98% accuracy. Rule engine adds detection for betting scams, OTP fraud, and withdrawal requests.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="wrap footer">SpamGuard &mdash; Mini Project &bull; Logistic Regression + TF-IDF &bull; Dataset: UCI SMS Spam Collection</footer>
+
+  <script>
+    const API_BASE = 'http://127.0.0.1:8000';
+
+    const messageEl       = document.getElementById('message');
+    const checkBtn        = document.getElementById('checkBtn');
+    const clearBtn        = document.getElementById('clearBtn');
+    const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+    const resultCard      = document.getElementById('resultCard');
+    const resultBadge     = document.getElementById('resultBadge');
+    const resultTitle     = document.getElementById('resultTitle');
+    const resultText      = document.getElementById('resultText');
+    const confidenceValue = document.getElementById('confidenceValue');
+    const progressBar     = document.getElementById('progressBar');
+    const reasonsList     = document.getElementById('reasonsList');
+    const errorBox        = document.getElementById('errorBox');
+    const historyList     = document.getElementById('historyList');
+    const historyEmpty    = document.getElementById('historyEmpty');
+
+    const HISTORY_KEY = 'spamguard_history_v2';
+    const history     = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+
+    function saveHistory() { localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 8))); }
+    function timeNow()     { return new Date().toLocaleString([], { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' }); }
+
+    function renderHistory() {
+      historyList.innerHTML = '';
+      if (!history.length) { historyEmpty.style.display = 'block'; return; }
+      historyEmpty.style.display = 'none';
+      history.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.innerHTML = `
+          <div>
+            <strong>${item.isSpam ? '⚠️ Spam' : '✅ Not Spam'}</strong>
+            <small>${item.text}</small>
+            <small>${item.time}</small>
+          </div>
+          <div class="tag ${item.isSpam ? 'spamTag' : 'hamTag'}">${item.conf}%</div>`;
+        historyList.appendChild(div);
+      });
+    }
+
+    function setResult(isSpam, conf, reasons) {
+      resultCard.classList.remove('spam', 'ham');
+      resultCard.classList.add(isSpam ? 'spam' : 'ham');
+
+      resultBadge.textContent   = isSpam ? '⚠️ Spam detected' : '✅ Safe message';
+      resultTitle.textContent   = isSpam ? 'Spam message' : 'Not Spam';
+      resultText.textContent    = isSpam
+        ? 'This message looks suspicious. Do not click any links or share personal information.'
+        : 'This message looks safe and normal.';
+      confidenceValue.textContent = conf + '%';
+      progressBar.style.width     = conf + '%';
+
+      // render reason tags
+      reasonsList.innerHTML = '';
+      if (reasons && reasons.length) {
+        reasons.forEach(r => {
+          const span = document.createElement('span');
+          span.className = 'reason ' + (isSpam ? 'spam' : 'ham');
+          span.textContent = r;
+          reasonsList.appendChild(span);
+        });
+      }
+
+      resultCard.classList.remove('fade');
+      void resultCard.offsetWidth;
+      resultCard.classList.add('fade');
+    }
+
+    async function detect() {
+      const text = messageEl.value.trim();
+      if (!text) {
+        errorBox.style.display = 'block';
+        errorBox.textContent   = 'Please type a message first.';
+        return;
+      }
+
+      errorBox.style.display  = 'none';
+      checkBtn.disabled       = true;
+      checkBtn.textContent    = 'Checking...';
+
+      try {
+        const res = await fetch(`${API_BASE}/predict?text=${encodeURIComponent(text)}`);
+        if (!res.ok) throw new Error(`API returned ${res.status}`);
+
+        const data = await res.json();
+
+        // result field is "spam" or "ham"
+        const isSpam = (data.result || '').toLowerCase() === 'spam';
+        const conf   = typeof data.confidence === 'number'
+                        ? data.confidence
+                        : parseInt(String(data.confidence).replace('%', '')) || 0;
+        const reasons = data.reasons || [];
+
+        setResult(isSpam, conf, reasons);
+
+        history.unshift({
+          isSpam,
+          conf,
+          text: text.length > 72 ? text.slice(0, 72) + '…' : text,
+          time: timeNow(),
+        });
+        history.splice(8);
+        saveHistory();
+        renderHistory();
+
+      } catch (e) {
+        errorBox.style.display = 'block';
+        errorBox.textContent   = '⚠ Cannot connect to API. Make sure api.py is running: uvicorn api:app --reload';
+      } finally {
+        checkBtn.disabled    = false;
+        checkBtn.textContent = 'Check Spam';
+      }
+    }
+
+    function clearAll() {
+      messageEl.value             = '';
+      errorBox.style.display      = 'none';
+      resultCard.className        = 'result';
+      resultBadge.textContent     = 'Waiting';
+      resultTitle.textContent     = 'No prediction yet';
+      resultText.textContent      = 'Your result will appear here after you press the button.';
+      confidenceValue.textContent = '—';
+      progressBar.style.width     = '0%';
+      reasonsList.innerHTML       = '';
+      messageEl.focus();
+    }
+
+    document.querySelectorAll('.sample').forEach(btn => {
+      btn.addEventListener('click', () => {
+        messageEl.value        = btn.dataset.sample;
+        errorBox.style.display = 'none';
+      });
+    });
+
+    checkBtn.addEventListener('click', detect);
+    clearBtn.addEventListener('click', clearAll);
+    clearHistoryBtn.addEventListener('click', () => {
+      history.length = 0;
+      saveHistory();
+      renderHistory();
+    });
+
+    messageEl.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') detect();
+    });
+
+    renderHistory();
+  </script>
+</body>
+</html>
