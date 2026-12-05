@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpamGuard — AI Message Security Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=3.5" />
+  <link rel="stylesheet" href="/assets/css/layout.css?v=3.5" />
+  <link rel="stylesheet" href="/assets/css/components.css?v=3.5" />
+</head>
+<body>
+  <div class="sg-shell">
+    <div id="sgBackdrop" class="sg-backdrop"></div>
+    <aside id="sgSidebar" class="sg-sidebar" aria-label="Main navigation">
+      <a href="/" class="sg-brand">
+        <div class="sg-brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div>
+          <span class="sg-brand-name">SpamGuard</span>
+          <span class="sg-brand-sub">Message Security v3</span>
+        </div>
+      </a>
+      <nav class="sg-nav">
+        <div>
+          <div class="sg-nav-group-label">Verify</div>
+          <div class="sg-nav-list">
+            <a class="sg-nav-link" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Overview</a>
+            <a class="sg-nav-link" href="/detect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 10l2 2 4-4"/></svg>Detector</a>
+            <a class="sg-nav-link" href="/batch-scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>Batch Scanner</a>
+            <a class="sg-nav-link" href="/link-inspector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Link Inspector</a>
+          </div>
+        </div>
+        <div>
+          <div class="sg-nav-group-label">Records</div>
+          <div class="sg-nav-list">
+            <a class="sg-nav-link" href="/history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>History</a>
+            <a class="sg-nav-link" href="/analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Analytics</a>
+          </div>
+        </div>
+        <div>
+          <div class="sg-nav-group-label">Transparency</div>
+          <div class="sg-nav-list">
+            <a class="sg-nav-link" href="/model-data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Model &amp; Datasets</a>
+            <a class="sg-nav-link" href="/how-it-works"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.72 0-1.25.4-1.51 1z"/></svg>How It Works</a>
+            <a class="sg-nav-link" href="/about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About &amp; Help</a>
+          </div>
+        </div>
+      </nav>
+      <div class="sg-sidebar-footer">
+        <div class="sg-status-pill">
+          <span style="display:inline-flex;align-items:center;gap:6px;">
+            <span id="sgApiStatusDot" class="sg-status-dot"></span>
+            <span id="sgApiStatusText">Checking...</span>
+          </span>
+        </div>
+        <button id="sgThemeToggle" type="button" class="sg-btn sg-btn-secondary sg-btn-sm">Dark theme</button>
+      </div>
+    </aside>
+
+    <div class="sg-main-area">
+      <header class="sg-mobile-bar">
+        <a href="/" class="sg-brand" style="border:none;padding:0;">
+          <div class="sg-brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+          </div>
+          <span class="sg-brand-name">SpamGuard</span>
+        </a>
+        <button id="sgMobileMenuBtn" type="button" class="sg-btn sg-btn-secondary sg-btn-sm" aria-expanded="false" aria-controls="sgSidebar">Menu</button>
+      </header>
+
+      <main class="sg-container">
+        <div class="sg-stack">
+          <!-- Hero Split Section -->
+          <section class="sg-grid-detector" style="align-items:stretch;">
+            <div class="sg-card sg-card-accent" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="sg-page-eyebrow">AI Message Verification Platform</div>
+                <h1>Verify suspicious SMS &amp; phishing messages before you act.</h1>
+                <p style="margin-top:12px;font-size:0.97rem;max-width:58ch;">
+                  SpamGuard screens SMS and text messages for <strong>smishing</strong>, <strong>OTP theft</strong>,
+                  <strong>UPI/KYC scams</strong>, <strong>delivery fraud</strong>, and <strong>promotional spam</strong> —
+                  combining a calibrated NLP classifier with transparent multi-signal security rules.
+                </p>
+              </div>
+              <div style="margin-top:22px;">
+                <div class="sg-actions">
+                  <a href="/detect" class="sg-btn sg-btn-primary">Check Message</a>
+                  <a href="/batch-scan" class="sg-btn sg-btn-secondary">Batch Scanner</a>
+                  <a href="/how-it-works" class="sg-btn sg-btn-ghost">How It Works &rarr;</a>
+                </div>
+                <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+                  <div class="sg-label" style="font-size:0.78rem;color:var(--text-muted);margin-bottom:8px;">Quick launch an example in Detector</div>
+                  <div class="sg-chips">
+                    <a class="sg-chip" style="color:inherit;text-decoration:none;" href="/detect?sample=URGENT%21%20Your%20bank%20account%20is%20blocked.%20Verify%20OTP%20847291%20immediately%20at%20http%3A%2F%2Fbit.ly%2Fbank-kyc">OTP Smishing</a>
+                    <a class="sg-chip" style="color:inherit;text-decoration:none;" href="/detect?sample=Dear%20customer%20your%20UPI%20ID%20will%20be%20suspended%20in%202%20hours.%20Approve%20Rs%201%20collect%20request%20at%20http%3A%2F%2F192.168.1.5%2Fupi">UPI / IP Link Scam</a>
+                    <a class="sg-chip" style="color:inherit;text-decoration:none;" href="/detect?sample=Your%20HDFC%20Bank%20OTP%20for%20transaction%20of%20Rs%201%2C250%20is%20492817.%20Do%20not%20share%20it%20with%20anyone.">Legitimate Bank OTP</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="sg-card sg-card-subtle" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+              <div>
+                <div class="sg-card-header" style="margin-bottom:10px;">
+                  <h2 class="sg-card-title">Verification Engine</h2>
+                  <span id="homeEngineBadge" class="sg-badge sg-badge-teal mono">Local CPU</span>
+                </div>
+                <p style="font-size:0.87rem;">
+                  Runs locally using a trained scikit-learn pipeline — not a general-purpose generative LLM or external paid API.
+                </p>
+              </div>
+
+              <div class="sg-stack" style="gap:8px;">
+                <div class="sg-reason-item">
+                  <span>Verdict: <strong style="color:var(--danger);">Spam</strong></span>
+                  <span class="mono" style="font-size:0.78rem;color:var(--danger);">&ge; 65% risk</span>
+                </div>
+                <div class="sg-reason-item">
+                  <span>Verdict: <strong style="color:var(--warning);">Uncertain</strong></span>
+                  <span class="mono" style="font-size:0.78rem;color:var(--warning);">35%&ndash;65% band</span>
+                </div>
+                <div class="sg-reason-item">
+                  <span>Verdict: <strong style="color:var(--safe);">Not Spam</strong></span>
+                  <span class="mono" style="font-size:0.78rem;color:var(--safe);">&le; 35% risk</span>
+                </div>
+              </div>
+
+              <div class="sg-meta-row" style="justify-content:space-between;padding-top:8px;border-top:1px solid var(--border);">
+                <span id="homeModelMeta">Model: checking...</span>
+                <a href="/model-data">View Benchmarks &rarr;</a>
+              </div>
+            </aside>
+          </section>
+
+          <!-- Three-Layer Architecture Strip -->
+          <section>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+              <h2>How SpamGuard evaluates each message</h2>
+              <a href="/how-it-works" style="font-size:0.86rem;">Full pipeline diagram &rarr;</a>
+            </div>
+            <div class="sg-grid-3">
+              <div class="sg-card">
+                <span class="sg-step-num">01 &middot; NLP PIPELINE</span>
+                <h3>Word + Character TF-IDF</h3>
+                <p style="margin-top:6px;font-size:0.87rem;">Normalizes masked and raw URLs, phones, and currency while using character n-grams to catch leetspeak obfuscations like <code>bl0cked</code> or hyphenated look-alike domains.</p>
+              </div>
+              <div class="sg-card">
+                <span class="sg-step-num">02 &middot; EXPLAINABLE RULES</span>
+                <h3>Multi-Signal Evidence</h3>
+                <p style="margin-top:6px;font-size:0.87rem;">Identifies co-occurring OTP solicitation, KYC threats, prize claims, and job task scams while dampening false positives on legitimate transaction advisories.</p>
+              </div>
+              <div class="sg-card">
+                <span class="sg-step-num">03 &middot; SAFE ISOLATION</span>
+                <h3>Static Link Inspection</h3>
+                <p style="margin-top:6px;font-size:0.87rem;">Extracts URLs for optional inspection without fetching, executing, or navigating to untrusted destinations, with SQLite audit storage you control.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Workspace Capabilities -->
+          <section>
+            <h2 style="margin-bottom:12px;">Security workspaces</h2>
+            <div class="sg-grid-4">
+              <a href="/detect" class="sg-card sg-card-link">
+                <div class="sg-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 10l2 2 4-4"/></svg>
+                </div>
+                <h3>Message Detector</h3>
+                <p style="margin-top:6px;font-size:0.85rem;">Single-message screening with probability breakdown, rule evidence, and extracted URLs.</p>
+              </a>
+              <a href="/batch-scan" class="sg-card sg-card-link">
+                <div class="sg-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>
+                </div>
+                <h3>Batch Scanner</h3>
+                <p style="margin-top:6px;font-size:0.85rem;">Upload CSV files or paste up to 100 messages with per-item error isolation and CSV export.</p>
+              </a>
+              <a href="/link-inspector" class="sg-card sg-card-link">
+                <div class="sg-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                </div>
+                <h3>Link Inspector</h3>
+                <p style="margin-top:6px;font-size:0.85rem;">Detect raw IP URLs, shorteners, punycode, and brand impersonation patterns safely.</p>
+              </a>
+              <a href="/history" class="sg-card sg-card-link">
+                <div class="sg-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                </div>
+                <h3>History &amp; Analytics</h3>
+                <p style="margin-top:6px;font-size:0.85rem;">Searchable SQLite audit log, bulk cleanup, CSV export, and database-driven insights.</p>
+              </a>
+            </div>
+          </section>
+
+          <!-- Safety Notice -->
+          <section class="sg-alert sg-alert-warning" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div>
+              <strong>Security reminder:</strong> Automated verdicts indicate statistical risk patterns and are never a safety guarantee.
+              Never share OTPs, passwords, PINs, or approve unexpected UPI/payment requests.
+            </div>
+            <a href="/about" class="sg-btn sg-btn-secondary sg-btn-sm">Safety &amp; FAQ</a>
+          </section>
+        </div>
+      </main>
+
+      <footer class="sg-footer">
+        <span>SpamGuard v3 &bull; Built by Aiyan Iqbal</span>
+        <span>Automated risk assessment only &mdash; never share OTPs or passwords.</span>
+      </footer>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/pages/home.js?v=3.5"></script>
+</body>
+</html>

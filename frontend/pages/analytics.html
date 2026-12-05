@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics — SpamGuard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=3.5" />
+  <link rel="stylesheet" href="/assets/css/layout.css?v=3.5" />
+  <link rel="stylesheet" href="/assets/css/components.css?v=3.5" />
+</head>
+<body>
+  <div class="sg-shell">
+    <div id="sgBackdrop" class="sg-backdrop"></div>
+    <aside id="sgSidebar" class="sg-sidebar" aria-label="Main navigation">
+      <a href="/" class="sg-brand">
+        <div class="sg-brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div><span class="sg-brand-name">SpamGuard</span><span class="sg-brand-sub">Message Security v3</span></div>
+      </a>
+      <nav class="sg-nav">
+        <div>
+          <div class="sg-nav-group-label">Verify</div>
+          <div class="sg-nav-list">
+            <a class="sg-nav-link" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Overview</a>
+            <a class="sg-nav-link" href="/detect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 10l2 2 4-4"/></svg>Detector</a>
+            <a class="sg-nav-link" href="/batch-scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>Batch Scanner</a>
+            <a class="sg-nav-link" href="/link-inspector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Link Inspector</a>
+          </div>
+        </div>
+        <div>
+          <div class="sg-nav-group-label">Records</div>
+          <div class="sg-nav-list">
+            <a class="sg-nav-link" href="/history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>History</a>
+            <a class="sg-nav-link" href="/analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Analytics</a>
+          </div>
+        </div>
+        <div>
+          <div class="sg-nav-group-label">Transparency</div>
+          <div class="sg-nav-list">
+            <a class="sg-nav-link" href="/model-data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Model &amp; Datasets</a>
+            <a class="sg-nav-link" href="/how-it-works"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.72 0-1.25.4-1.51 1z"/></svg>How It Works</a>
+            <a class="sg-nav-link" href="/about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About &amp; Help</a>
+          </div>
+        </div>
+      </nav>
+      <div class="sg-sidebar-footer">
+        <div class="sg-status-pill"><span style="display:inline-flex;align-items:center;gap:6px;"><span id="sgApiStatusDot" class="sg-status-dot"></span><span id="sgApiStatusText">Checking...</span></span></div>
+        <button id="sgThemeToggle" type="button" class="sg-btn sg-btn-secondary sg-btn-sm">Dark theme</button>
+      </div>
+    </aside>
+
+    <div class="sg-main-area">
+      <header class="sg-mobile-bar">
+        <a href="/" class="sg-brand" style="border:none;padding:0;">
+          <div class="sg-brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+          </div>
+          <span class="sg-brand-name">SpamGuard</span>
+        </a>
+        <button id="sgMobileMenuBtn" type="button" class="sg-btn sg-btn-secondary sg-btn-sm" aria-expanded="false" aria-controls="sgSidebar">Menu</button>
+      </header>
+
+      <main class="sg-container">
+        <div class="sg-page-header">
+          <div>
+            <div class="sg-page-eyebrow">Database-Derived Insights</div>
+            <h1>Scan Analytics</h1>
+            <p class="sg-page-desc">Statistics computed strictly from records stored in this SpamGuard SQLite database.</p>
+          </div>
+          <button id="refreshAnalyticsBtn" type="button" class="sg-btn sg-btn-secondary sg-btn-sm">Refresh</button>
+        </div>
+
+        <div id="analyticsEmpty" class="sg-empty" style="display:none;">
+          <h3>No scan history recorded yet</h3>
+          <p style="margin-top:8px;">Analyze messages in the Detector or Batch Scanner to generate real metrics.</p>
+          <div style="margin-top:16px;"><a href="/detect" class="sg-btn sg-btn-primary">Open Detector</a></div>
+        </div>
+
+        <div id="analyticsContent" class="sg-stack" style="display:none;">
+          <section class="sg-grid-4">
+            <div class="sg-stat" style="border-top:3px solid var(--accent);"><div class="sg-stat-label">Total Analyzed</div><div id="kpiTotal" class="sg-stat-value is-accent">0</div></div>
+            <div class="sg-stat" style="border-top:3px solid var(--danger);"><div class="sg-stat-label">Spam Detections</div><div id="kpiSpam" class="sg-stat-value" style="color:var(--danger);">0</div><div id="kpiSpamPct" class="sg-stat-sub">0%</div></div>
+            <div class="sg-stat" style="border-top:3px solid var(--safe);"><div class="sg-stat-label">Not Spam</div><div id="kpiHam" class="sg-stat-value" style="color:var(--safe);">0</div><div id="kpiHamPct" class="sg-stat-sub">0%</div></div>
+            <div class="sg-stat" style="border-top:3px solid var(--warning);"><div class="sg-stat-label">Uncertain</div><div id="kpiUncertain" class="sg-stat-value" style="color:var(--warning);">0</div><div id="kpiAvgConf" class="sg-stat-sub">Avg conf: 0%</div></div>
+          </section>
+
+          <section class="sg-grid-2">
+            <div class="sg-card">
+              <div class="sg-card-header"><h2 class="sg-card-title">Result distribution</h2></div>
+              <div id="distBar" style="height:22px;border-radius:var(--radius-sm);overflow:hidden;display:flex;background:var(--surface-subtle);border:1px solid var(--border);"></div>
+              <div id="distLegend" class="sg-meta-row" style="margin-top:14px;"></div>
+            </div>
+
+            <div class="sg-card">
+              <div class="sg-card-header"><h2 class="sg-card-title">Top detected indicator categories</h2></div>
+              <div id="categoriesChart" class="sg-stack" style="gap:10px;"></div>
+            </div>
+          </section>
+
+          <section class="sg-card">
+            <div class="sg-card-header"><h2 class="sg-card-title">Daily scan activity (UTC)</h2></div>
+            <div id="dailyTrendsChart" class="sg-stack" style="gap:10px;"></div>
+          </section>
+
+          <div id="analyticsNote" class="sg-alert" style="font-size:0.82rem;"></div>
+        </div>
+      </main>
+
+      <footer class="sg-footer">
+        <span>SpamGuard v3 &bull; Built by Aiyan Iqbal</span>
+        <span>Automated risk assessment only &mdash; never share OTPs or passwords.</span>
+      </footer>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/pages/analytics.js?v=3.5"></script>
+</body>
+</html>

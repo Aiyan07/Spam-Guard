@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works — SpamGuard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=3.5" />
+  <link rel="stylesheet" href="/assets/css/layout.css?v=3.5" />
+  <link rel="stylesheet" href="/assets/css/components.css?v=3.5" />
+</head>
+<body>
+  <div class="sg-shell">
+    <div id="sgBackdrop" class="sg-backdrop"></div>
+    <aside id="sgSidebar" class="sg-sidebar" aria-label="Main navigation">
+      <a href="/" class="sg-brand">
+        <div class="sg-brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div><span class="sg-brand-name">SpamGuard</span><span class="sg-brand-sub">Message Security v3</span></div>
+      </a>
+      <nav class="sg-nav">
+        <div>
+          <div class="sg-nav-group-label">Verify</div>
+          <div class="sg-nav-list">
+            <a class="sg-nav-link" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Overview</a>
+            <a class="sg-nav-link" href="/detect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 10l2 2 4-4"/></svg>Detector</a>
+            <a class="sg-nav-link" href="/batch-scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>Batch Scanner</a>
+            <a class="sg-nav-link" href="/link-inspector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Link Inspector</a>
+          </div>
+        </div>
+        <div>
+          <div class="sg-nav-group-label">Records</div>
+          <div class="sg-nav-list">
+            <a class="sg-nav-link" href="/history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>History</a>
+            <a class="sg-nav-link" href="/analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Analytics</a>
+          </div>
+        </div>
+        <div>
+          <div class="sg-nav-group-label">Transparency</div>
+          <div class="sg-nav-list">
+            <a class="sg-nav-link" href="/model-data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Model &amp; Datasets</a>
+            <a class="sg-nav-link" href="/how-it-works"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.72 0-1.25.4-1.51 1z"/></svg>How It Works</a>
+            <a class="sg-nav-link" href="/about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About &amp; Help</a>
+          </div>
+        </div>
+      </nav>
+      <div class="sg-sidebar-footer">
+        <div class="sg-status-pill"><span style="display:inline-flex;align-items:center;gap:6px;"><span id="sgApiStatusDot" class="sg-status-dot"></span><span id="sgApiStatusText">Checking...</span></span></div>
+        <button id="sgThemeToggle" type="button" class="sg-btn sg-btn-secondary sg-btn-sm">Dark theme</button>
+      </div>
+    </aside>
+
+    <div class="sg-main-area">
+      <header class="sg-mobile-bar">
+        <a href="/" class="sg-brand" style="border:none;padding:0;">
+          <div class="sg-brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+          </div>
+          <span class="sg-brand-name">SpamGuard</span>
+        </a>
+        <button id="sgMobileMenuBtn" type="button" class="sg-btn sg-btn-secondary sg-btn-sm" aria-expanded="false" aria-controls="sgSidebar">Menu</button>
+      </header>
+
+      <main class="sg-container">
+        <div class="sg-page-header">
+          <div>
+            <div class="sg-page-eyebrow">Pipeline Architecture</div>
+            <h1>How It Works</h1>
+            <p class="sg-page-desc">End-to-end training and real-time inference workflows combining deterministic NLP with explainable security heuristics.</p>
+          </div>
+          <a href="/detect" class="sg-btn sg-btn-primary sg-btn-sm">Try Detector</a>
+        </div>
+
+        <div class="sg-stack">
+          <section class="sg-card">
+            <div class="sg-card-header"><h2 class="sg-card-title">1. Offline training workflow</h2><span class="sg-badge sg-badge-neutral">Leak-free splits</span></div>
+            <div class="sg-workflow-flow">
+              <div class="sg-workflow-node">Dataset Collection</div><span class="sg-workflow-arrow">&rarr;</span>
+              <div class="sg-workflow-node">Data Cleaning &amp; Dedup</div><span class="sg-workflow-arrow">&rarr;</span>
+              <div class="sg-workflow-node">Text Preprocessing</div><span class="sg-workflow-arrow">&rarr;</span>
+              <div class="sg-workflow-node">Word + Char TF-IDF</div><span class="sg-workflow-arrow">&rarr;</span>
+              <div class="sg-workflow-node">Logistic Regression</div><span class="sg-workflow-arrow">&rarr;</span>
+              <div class="sg-workflow-node">Validation &amp; Test Eval</div><span class="sg-workflow-arrow">&rarr;</span>
+              <div class="sg-workflow-node" style="border-color:var(--accent-border);color:var(--accent);">Saved Pipeline</div>
+            </div>
+          </section>
+
+          <section class="sg-card">
+            <div class="sg-card-header"><h2 class="sg-card-title">2. Live prediction workflow</h2><span class="sg-badge sg-badge-teal">Real-time CPU</span></div>
+            <div class="sg-workflow-flow">
+              <div class="sg-workflow-node">User Message</div><span class="sg-workflow-arrow">&rarr;</span>
+              <div class="sg-workflow-node">FastAPI Validation</div><span class="sg-workflow-arrow">&rarr;</span>
+              <div class="sg-workflow-node">Shared Preprocessing</div><span class="sg-workflow-arrow">&rarr;</span>
+              <div class="sg-workflow-node">TF-IDF Transform</div><span class="sg-workflow-arrow">&rarr;</span>
+              <div class="sg-workflow-node">Classifier + Rule Engine</div><span class="sg-workflow-arrow">&rarr;</span>
+              <div class="sg-workflow-node">Calibrated Verdict</div><span class="sg-workflow-arrow">&rarr;</span>
+              <div class="sg-workflow-node" style="border-color:var(--accent-border);color:var(--accent);">SQLite + UI Result</div>
+            </div>
+          </section>
+
+          <section class="sg-grid-2">
+            <div class="sg-card">
+              <span class="sg-step-num">NLP</span>
+              <h3>What NLP preprocessing does</h3>
+              <p style="margin-top:8px;">Normalizes HTML entities, detects URLs, emails, currency amounts, phone numbers, and multi-digit OTPs into consistent tokens while preserving hostnames and security-critical negations like <code>do not</code> or <code>never</code>.</p>
+            </div>
+            <div class="sg-card">
+              <span class="sg-step-num">VECTORIZATION</span>
+              <h3>What Word + Character TF-IDF does</h3>
+              <p style="margin-top:8px;">Converts text into weighted word 1–2 gram and character 3–5 gram frequencies. Character n-grams catch leetspeak obfuscations (e.g. <code>bl0cked</code>, <code>kyc-update</code>, suspicious domain fragments) that word-only models miss.</p>
+            </div>
+            <div class="sg-card">
+              <span class="sg-step-num">CLASSIFIER</span>
+              <h3>What Logistic Regression does</h3>
+              <p style="margin-top:8px;">Learns calibrated log-odds weights across 55,000 combined word and character features, outputting a smooth spam probability between <code>0.0</code> and <code>1.0</code> in roughly one millisecond on CPU.</p>
+            </div>
+            <div class="sg-card">
+              <span class="sg-step-num">CALIBRATION</span>
+              <h3>What confidence &amp; uncertainty mean</h3>
+              <p style="margin-top:8px;">Probabilities between <code>0.35</code> and <code>0.65</code> are surfaced as <strong>Uncertain</strong> (Amber) rather than forcing a guess. High confidence reflects model certainty on learned patterns, not an absolute security guarantee.</p>
+            </div>
+          </section>
+
+          <section class="sg-card">
+            <h3>How rule-based indicators complement ML</h3>
+            <p style="margin-top:8px;">
+              Instead of relying on fragile single-keyword matches (which previously misclassified benign phrases like <em>"meet at the bank between 2 and 4"</em>), SpamGuard's rule engine requires co-occurring multi-signal evidence across financial, phishing, promotional, and social-engineering patterns. It provides human-readable evidence snippets, escalates multi-signal zero-day phishing, and dampens false alarms when benign transaction/OTP warnings appear without threat signals.
+            </p>
+          </section>
+        </div>
+      </main>
+
+      <footer class="sg-footer">
+        <span>SpamGuard v3 &bull; Built by Aiyan Iqbal</span>
+        <span>Automated risk assessment only &mdash; never share OTPs or passwords.</span>
+      </footer>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/pages/how-it-works.js?v=3.5"></script>
+</body>
+</html>

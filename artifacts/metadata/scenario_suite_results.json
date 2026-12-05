@@ -1,0 +1,184 @@
+[
+  {
+    "category": "Promotional spam",
+    "expected": "spam",
+    "predicted": "spam",
+    "ml_prob": 0.7609,
+    "rule_score": 0.18,
+    "hybrid_prob": 0.7609,
+    "reasons": [
+      "High-risk top-level domain (.top)"
+    ],
+    "benign_signals": []
+  },
+  {
+    "category": "OTP scam",
+    "expected": "spam",
+    "predicted": "spam",
+    "ml_prob": 0.9985,
+    "rule_score": 1.0,
+    "hybrid_prob": 0.9987,
+    "reasons": [
+      "Requests OTP or verification code disclosure",
+      "Account/KYC suspension or blocking claim",
+      "Coercive urgency or deadline pressure",
+      "Shortened URL hides final destination",
+      "Unencrypted HTTP link"
+    ],
+    "benign_signals": []
+  },
+  {
+    "category": "UPI scam",
+    "expected": "spam",
+    "predicted": "spam",
+    "ml_prob": 0.8952,
+    "rule_score": 1.0,
+    "hybrid_prob": 0.9109,
+    "reasons": [
+      "Account/KYC suspension or blocking claim",
+      "Suspicious payment, UPI, or fee request",
+      "IP-based URL detected"
+    ],
+    "benign_signals": []
+  },
+  {
+    "category": "KYC scam",
+    "expected": "spam",
+    "predicted": "spam",
+    "ml_prob": 0.9937,
+    "rule_score": 1.0,
+    "hybrid_prob": 0.9947,
+    "reasons": [
+      "Account/KYC suspension or blocking claim",
+      "Coercive urgency or deadline pressure",
+      "High-risk top-level domain (.xyz)",
+      "Potential brand look-alike domain (hdfc)",
+      "Unencrypted HTTP link"
+    ],
+    "benign_signals": []
+  },
+  {
+    "category": "Fake bank alert",
+    "expected": "spam",
+    "predicted": "spam",
+    "ml_prob": 0.9748,
+    "rule_score": 1.0,
+    "hybrid_prob": 0.9786,
+    "reasons": [
+      "Requests OTP or verification code disclosure",
+      "Requests password, PIN, or login credentials",
+      "High-risk top-level domain (.top)",
+      "Potential brand look-alike domain (sbi)"
+    ],
+    "benign_signals": []
+  },
+  {
+    "category": "Delivery phishing",
+    "expected": "spam",
+    "predicted": "spam",
+    "ml_prob": 0.9631,
+    "rule_score": 0.94,
+    "hybrid_prob": 0.9631,
+    "reasons": [
+      "Delivery redelivery or unpaid parcel fee lure",
+      "High-risk top-level domain (.top)",
+      "Potential brand look-alike domain (usps)"
+    ],
+    "benign_signals": []
+  },
+  {
+    "category": "Fake job offer",
+    "expected": "spam",
+    "predicted": "spam",
+    "ml_prob": 0.9455,
+    "rule_score": 0.66,
+    "hybrid_prob": 0.9455,
+    "reasons": [
+      "Task-based work-from-home or daily payout lure",
+      "Directs user to external phone/WhatsApp/Telegram"
+    ],
+    "benign_signals": []
+  },
+  {
+    "category": "Prize message",
+    "expected": "spam",
+    "predicted": "spam",
+    "ml_prob": 0.9981,
+    "rule_score": 1.0,
+    "hybrid_prob": 0.9984,
+    "reasons": [
+      "Prize, lottery, or giveaway claim",
+      "Gambling, betting, or casino promotion",
+      "Unrealistic monetary reward or guaranteed return",
+      "Shortened URL hides final destination",
+      "Unencrypted HTTP link"
+    ],
+    "benign_signals": []
+  },
+  {
+    "category": "Normal conversation",
+    "expected": "ham",
+    "predicted": "ham",
+    "ml_prob": 0.0648,
+    "rule_score": 0.0,
+    "hybrid_prob": 0.0648,
+    "reasons": [],
+    "benign_signals": []
+  },
+  {
+    "category": "Legitimate OTP message",
+    "expected": "ham",
+    "predicted": "ham",
+    "ml_prob": 0.2862,
+    "rule_score": 0.0,
+    "hybrid_prob": 0.166,
+    "reasons": [],
+    "benign_signals": [
+      "Includes standard 'do not share OTP/PIN' security warning"
+    ]
+  },
+  {
+    "category": "Real transaction alert",
+    "expected": "ham",
+    "predicted": "uncertain",
+    "ml_prob": 0.9229,
+    "rule_score": 0.0,
+    "hybrid_prob": 0.5353,
+    "reasons": [],
+    "benign_signals": [
+      "Matches standard masked transaction/order notification format"
+    ]
+  },
+  {
+    "category": "Short ambiguous message",
+    "expected": "ham",
+    "predicted": "spam",
+    "ml_prob": 0.7653,
+    "rule_score": 0.0,
+    "hybrid_prob": 0.7653,
+    "reasons": [],
+    "benign_signals": []
+  },
+  {
+    "category": "Legit message with URL",
+    "expected": "ham",
+    "predicted": "ham",
+    "ml_prob": 0.3117,
+    "rule_score": 0.024,
+    "hybrid_prob": 0.3117,
+    "reasons": [
+      "Contains external link"
+    ],
+    "benign_signals": []
+  },
+  {
+    "category": "Punctuation-heavy benign",
+    "expected": "ham",
+    "predicted": "ham",
+    "ml_prob": 0.046,
+    "rule_score": 0.0,
+    "hybrid_prob": 0.046,
+    "reasons": [],
+    "benign_signals": []
+  }
+]

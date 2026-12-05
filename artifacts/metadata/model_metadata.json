@@ -1,0 +1,311 @@
+{
+  "model_name": "SpamGuard SMS Threat Classifier",
+  "model_version": "spamguard-sms-v3.0.0",
+  "selected_experiment": "logreg_word_char_real_plus_service_ham",
+  "algorithm": "LogisticRegression",
+  "calibration": "Native logistic probabilities",
+  "vectorization": "FeatureUnion: Word TF-IDF (1-2 ngrams, max 25k) + Char_wb TF-IDF (3-5 ngrams, max 30k)",
+  "hybrid_rule_weight": 0.15,
+  "uncertainty_thresholds": {
+    "low_threshold": 0.35,
+    "high_threshold": 0.65,
+    "decided_coverage": 0.9506,
+    "uncertain_rate": 0.0494,
+    "decided_accuracy": 0.9772,
+    "selection_score": 0.9772
+  },
+  "last_trained_utc": "2026-12-05T13:31:15.684403+00:00",
+  "artifact_path": "artifacts\\models\\spamguard_sms_pipeline_v3.joblib",
+  "channel": "sms",
+  "training_split": {
+    "selected_model_train_rows": 17634,
+    "full_train_pool_rows": 29534,
+    "val_rows": 1983,
+    "test_rows": 2055,
+    "datasets_used_in_selected_train": {
+      "scam_shield_sms": 13964,
+      "uci_sms": 3418,
+      "mendeley_mishra_soni": 252
+    },
+    "origin_breakdown_in_selected_train": {
+      "real": 12722,
+      "synthetic": 4912
+    }
+  },
+  "test_evaluation_ml_only": {
+    "n": 2055,
+    "accuracy": 0.964,
+    "precision_macro": 0.9632,
+    "recall_macro": 0.9632,
+    "f1_macro": 0.9632,
+    "spam_precision": 0.9686,
+    "spam_recall": 0.9686,
+    "spam_f1": 0.9686,
+    "ham_precision": 0.9577,
+    "ham_recall": 0.9577,
+    "roc_auc": 0.9922,
+    "pr_auc": 0.9931,
+    "brier_score": 0.031,
+    "confusion_matrix": {
+      "tn": 838,
+      "fp": 37,
+      "fn": 37,
+      "tp": 1143
+    }
+  },
+  "test_evaluation_hybrid": {
+    "n": 2055,
+    "accuracy": 0.9635,
+    "precision_macro": 0.9626,
+    "recall_macro": 0.9628,
+    "f1_macro": 0.9627,
+    "spam_precision": 0.9686,
+    "spam_recall": 0.9678,
+    "spam_f1": 0.9682,
+    "ham_precision": 0.9566,
+    "ham_recall": 0.9577,
+    "roc_auc": 0.9926,
+    "pr_auc": 0.9937,
+    "brier_score": 0.0311,
+    "confusion_matrix": {
+      "tn": 838,
+      "fp": 37,
+      "fn": 38,
+      "tp": 1142
+    }
+  },
+  "test_decided_excluding_uncertain": {
+    "n": 1961,
+    "accuracy": 0.9796,
+    "precision_macro": 0.9794,
+    "recall_macro": 0.9788,
+    "f1_macro": 0.9791,
+    "spam_precision": 0.9806,
+    "spam_recall": 0.9841,
+    "spam_f1": 0.9823,
+    "ham_precision": 0.9783,
+    "ham_recall": 0.9736,
+    "roc_auc": 0.9948,
+    "pr_auc": 0.9953,
+    "brier_score": 0.0211,
+    "confusion_matrix": {
+      "tn": 810,
+      "fp": 22,
+      "fn": 18,
+      "tp": 1111
+    }
+  },
+  "test_per_source_ml_only": {
+    "mendeley_mishra_soni": {
+      "n": 71,
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "spam_precision": 1.0,
+      "spam_recall": 1.0,
+      "spam_f1": 1.0,
+      "ham_precision": 1.0,
+      "ham_recall": 1.0,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "brier_score": 0.0071,
+      "confusion_matrix": {
+        "tn": 21,
+        "fp": 0,
+        "fn": 0,
+        "tp": 50
+      }
+    },
+    "scam_shield_sms": {
+      "n": 1558,
+      "accuracy": 0.9589,
+      "precision_macro": 0.9514,
+      "recall_macro": 0.9534,
+      "f1_macro": 0.9524,
+      "spam_precision": 0.9718,
+      "spam_recall": 0.9682,
+      "spam_f1": 0.97,
+      "ham_precision": 0.931,
+      "ham_recall": 0.9387,
+      "roc_auc": 0.9881,
+      "pr_auc": 0.9932,
+      "brier_score": 0.0339,
+      "confusion_matrix": {
+        "tn": 459,
+        "fp": 30,
+        "fn": 34,
+        "tp": 1035
+      }
+    },
+    "uci_sms": {
+      "n": 426,
+      "accuracy": 0.9765,
+      "precision_macro": 0.942,
+      "recall_macro": 0.9658,
+      "f1_macro": 0.9534,
+      "spam_precision": 0.8923,
+      "spam_recall": 0.9508,
+      "spam_f1": 0.9206,
+      "ham_precision": 0.9917,
+      "ham_recall": 0.9808,
+      "roc_auc": 0.9956,
+      "pr_auc": 0.9843,
+      "brier_score": 0.024,
+      "confusion_matrix": {
+        "tn": 358,
+        "fp": 7,
+        "fn": 3,
+        "tp": 58
+      }
+    }
+  },
+  "test_per_source_hybrid": {
+    "mendeley_mishra_soni": {
+      "n": 71,
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "spam_precision": 1.0,
+      "spam_recall": 1.0,
+      "spam_f1": 1.0,
+      "ham_precision": 1.0,
+      "ham_recall": 1.0,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "brier_score": 0.0071,
+      "confusion_matrix": {
+        "tn": 21,
+        "fp": 0,
+        "fn": 0,
+        "tp": 50
+      }
+    },
+    "scam_shield_sms": {
+      "n": 1558,
+      "accuracy": 0.9583,
+      "precision_macro": 0.9505,
+      "recall_macro": 0.953,
+      "f1_macro": 0.9517,
+      "spam_precision": 0.9718,
+      "spam_recall": 0.9673,
+      "spam_f1": 0.9695,
+      "ham_precision": 0.9291,
+      "ham_recall": 0.9387,
+      "roc_auc": 0.989,
+      "pr_auc": 0.9938,
+      "brier_score": 0.0341,
+      "confusion_matrix": {
+        "tn": 459,
+        "fp": 30,
+        "fn": 35,
+        "tp": 1034
+      }
+    },
+    "uci_sms": {
+      "n": 426,
+      "accuracy": 0.9765,
+      "precision_macro": 0.942,
+      "recall_macro": 0.9658,
+      "f1_macro": 0.9534,
+      "spam_precision": 0.8923,
+      "spam_recall": 0.9508,
+      "spam_f1": 0.9206,
+      "ham_precision": 0.9917,
+      "ham_recall": 0.9808,
+      "roc_auc": 0.9956,
+      "pr_auc": 0.9843,
+      "brier_score": 0.024,
+      "confusion_matrix": {
+        "tn": 358,
+        "fp": 7,
+        "fn": 3,
+        "tp": 58
+      }
+    }
+  },
+  "unseen_ncsu_phishing_positive_eval": {
+    "total_unseen_ncsu_campaigns": 27452,
+    "evaluated_sample": 3000,
+    "ml_only_recall_at_0_5": 0.9053,
+    "hybrid_recall_at_0_5": 0.9053,
+    "hybrid_flagged_or_uncertain_rate": 0.9507
+  },
+  "email_separate_experiment": {
+    "model_version": "spamguard-email-exp-v1.0.0",
+    "train_rows": 10923,
+    "test_rows": 2726,
+    "overall_test_metrics": {
+      "n": 2726,
+      "accuracy": 0.9875,
+      "precision_macro": 0.9877,
+      "recall_macro": 0.9861,
+      "f1_macro": 0.9869,
+      "spam_precision": 0.9886,
+      "spam_recall": 0.9794,
+      "spam_f1": 0.984,
+      "ham_precision": 0.9868,
+      "ham_recall": 0.9928,
+      "roc_auc": 0.9991,
+      "pr_auc": 0.9987,
+      "brier_score": 0.0169,
+      "confusion_matrix": {
+        "tn": 1648,
+        "fp": 12,
+        "fn": 22,
+        "tp": 1044
+      }
+    },
+    "per_dataset_test_metrics": {
+      "scam_shield_email": {
+        "n": 2131,
+        "accuracy": 0.9864,
+        "precision_macro": 0.9867,
+        "recall_macro": 0.9859,
+        "f1_macro": 0.9863,
+        "spam_precision": 0.9908,
+        "spam_recall": 0.9798,
+        "spam_f1": 0.9852,
+        "ham_precision": 0.9827,
+        "ham_recall": 0.9921,
+        "roc_auc": 0.9991,
+        "pr_auc": 0.999,
+        "brier_score": 0.0179,
+        "confusion_matrix": {
+          "tn": 1134,
+          "fp": 9,
+          "fn": 20,
+          "tp": 968
+        }
+      },
+      "spamassassin_public_corpus": {
+        "n": 595,
+        "accuracy": 0.9916,
+        "precision_macro": 0.9791,
+        "recall_macro": 0.9843,
+        "f1_macro": 0.9817,
+        "spam_precision": 0.962,
+        "spam_recall": 0.9744,
+        "spam_f1": 0.9682,
+        "ham_precision": 0.9961,
+        "ham_recall": 0.9942,
+        "roc_auc": 0.999,
+        "pr_auc": 0.9934,
+        "brier_score": 0.0132,
+        "confusion_matrix": {
+          "tn": 514,
+          "fp": 3,
+          "fn": 2,
+          "tp": 76
+        }
+      }
+    }
+  },
+  "known_limitations": [
+    "Trained on English SMS corpora; non-English or heavily code-mixed transliterated messages may fall back to uncertain or lower confidence.",
+    "Scam-Shield training data masks some phone/long numbers (<PHONE_NUMBER>, <NUMBER>) and URLs (<URL>); entity normalization bridges this gap, though unseen brand look-alike domains rely on character n-grams and the rule engine.",
+    "Trained as a supervised statistical NLP classifier (TF-IDF + linear model), NOT a generative LLM; does not understand deep multi-sentence conversational sarcasm.",
+    "High-confidence Ham predictions indicate absence of learned spam/scam patterns, never an absolute safety guarantee against novel social engineering."
+  ]
+}

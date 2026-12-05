@@ -1,0 +1,24 @@
+# Environment & Secrets
+.env
+
+# Python Caches & Virtualenvs
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local Runtime Database
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# Raw Downloaded External Corpora (re-producible via datasets/acquire_datasets.py)
+datasets/raw/
+datasets/processed/*.csv
+
+# IDE
+.vscode/
+.idea/

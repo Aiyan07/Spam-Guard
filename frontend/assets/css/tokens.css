@@ -1,0 +1,87 @@
+/* SpamGuard v3 Design System Tokens */
+:root {
+  /* Core Palette (Strict Design System Source of Truth) */
+  --bg: #F6F7F5;
+  --surface: #FFFFFF;
+  --surface-subtle: #EAEFEA;
+  --surface-tint: #F1F5F3;
+  --border: #D2D9D4;
+  --border-strong: #B8C2BC;
+
+  /* Semantic Accents */
+  --accent: #0E8C7F;
+  --accent-ink: #0A7065;
+  --accent-hover: #0B7469;
+  --accent-soft: rgba(14, 140, 127, 0.12);
+  --accent-border: rgba(14, 140, 127, 0.36);
+
+  --danger: #C8372E;
+  --danger-soft: rgba(200, 55, 46, 0.10);
+  --danger-border: rgba(200, 55, 46, 0.34);
+
+  --safe: #1E8A4C;
+  --safe-soft: rgba(30, 138, 76, 0.10);
+  --safe-border: rgba(30, 138, 76, 0.34);
+
+  --warning: #B8750C;
+  --warning-soft: rgba(184, 117, 12, 0.11);
+  --warning-border: rgba(184, 117, 12, 0.36);
+
+  /* Distinct Typography Hierarchy */
+  --text-primary: #16201B;
+  --text-secondary: #2B3932;
+  --text-muted: #5B6760;
+
+  /* Typography */
+  --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radii & Elevation */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-xs: 0 1px 3px rgba(22, 32, 27, 0.05);
+  --shadow-sm: 0 3px 10px rgba(22, 32, 27, 0.06), 0 1px 3px rgba(22, 32, 27, 0.04);
+  --shadow-md: 0 10px 26px rgba(22, 32, 27, 0.09), 0 3px 8px rgba(22, 32, 27, 0.05);
+
+  /* Layout */
+  --sidebar-width: 248px;
+  --topbar-height: 58px;
+}
+
+/* Optional Secondary Dark Mode */
+[data-theme="dark"] {
+  --bg: #111714;
+  --surface: #18201C;
+  --surface-subtle: #222C27;
+  --surface-tint: #1D2621;
+  --border: #2E3B34;
+  --border-strong: #405147;
+
+  --accent: #18A999;
+  --accent-ink: #32C4B4;
+  --accent-hover: #21BFB0;
+  --accent-soft: rgba(24, 169, 153, 0.16);
+  --accent-border: rgba(24, 169, 153, 0.42);
+
+  --danger: #E05248;
+  --danger-soft: rgba(224, 82, 72, 0.16);
+  --danger-border: rgba(224, 82, 72, 0.40);
+
+  --safe: #2BA860;
+  --safe-soft: rgba(43, 168, 96, 0.16);
+  --safe-border: rgba(43, 168, 96, 0.40);
+
+  --warning: #D8911E;
+  --warning-soft: rgba(216, 145, 30, 0.17);
+  --warning-border: rgba(216, 145, 30, 0.40);
+
+  --text-primary: #EDF2EE;
+  --text-secondary: #C6D1CB;
+  --text-muted: #92A199;
+
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.34);
+  --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.44);
+}

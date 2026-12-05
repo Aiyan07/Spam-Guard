@@ -1,0 +1,355 @@
+{
+  "legacy_audit": {
+    "dataset": "workspace_legacy_spam_csv",
+    "path": "dataset\\spam.csv",
+    "raw_rows": 5573,
+    "label_distribution": {
+      "ham": 4825,
+      "spam": 748
+    },
+    "truncated_rows_with_unnamed_cols": {
+      "Unnamed: 2": 50,
+      "Unnamed: 3": 12,
+      "Unnamed: 4": 6
+    },
+    "exact_duplicates": 415,
+    "near_duplicates": 474,
+    "note": "Original workspace CSV preserved untouched. Contains 50 rows truncated across Unnamed: 2/3/4 columns."
+  },
+  "missing_workspace_files_note": "GCT_phase1_100k.csv, gct_filtered.csv, and filter_dataset.py referenced in the prompt were not present in the workspace repository, so GCT schema/55.3% claims could not be directly inspected.",
+  "datasets": [
+    {
+      "dataset": "uci_sms",
+      "raw_rows": 5574,
+      "discarded_invalid_label": 0,
+      "discarded_empty_or_too_short": 0,
+      "usable_before_dedup": 5574,
+      "exact_duplicates_within_dataset": 415,
+      "near_duplicates_within_dataset": 473,
+      "conflicting_label_hashes_removed": 0,
+      "usable_after_exact_dedup": 5159,
+      "binary_label_distribution": {
+        "ham_0": 4517,
+        "spam_or_phishing_1": 642
+      },
+      "original_label_distribution": {
+        "ham": 4827,
+        "spam": 747
+      },
+      "origin_distribution": {
+        "real": 5159
+      }
+    },
+    {
+      "dataset": "mendeley_mishra_soni",
+      "raw_rows": 5971,
+      "discarded_invalid_label": 0,
+      "discarded_empty_or_too_short": 0,
+      "usable_before_dedup": 5971,
+      "exact_duplicates_within_dataset": 140,
+      "near_duplicates_within_dataset": 263,
+      "conflicting_label_hashes_removed": 0,
+      "usable_after_exact_dedup": 5831,
+      "binary_label_distribution": {
+        "ham_0": 4834,
+        "spam_or_phishing_1": 997
+      },
+      "original_label_distribution": {
+        "ham": 4844,
+        "Smishing": 616,
+        "spam": 466,
+        "Spam": 23,
+        "smishing": 22
+      },
+      "origin_distribution": {
+        "real": 5831
+      }
+    },
+    {
+      "dataset": "scam_shield_sms",
+      "raw_rows": 32385,
+      "discarded_invalid_label": 0,
+      "discarded_empty_or_too_short": 0,
+      "usable_before_dedup": 32385,
+      "exact_duplicates_within_dataset": 0,
+      "near_duplicates_within_dataset": 1,
+      "conflicting_label_hashes_removed": 0,
+      "usable_after_exact_dedup": 32385,
+      "binary_label_distribution": {
+        "ham_0": 12240,
+        "spam_or_phishing_1": 20145
+      },
+      "original_label_distribution": {
+        "scam": 17389,
+        "safe": 12240,
+        "spam": 2756
+      },
+      "origin_distribution": {
+        "real": 15573,
+        "synthetic": 11584,
+        "translated": 5228
+      }
+    },
+    {
+      "dataset": "scam_shield_email",
+      "raw_rows": 10449,
+      "discarded_invalid_label": 0,
+      "discarded_empty_or_too_short": 0,
+      "usable_before_dedup": 10449,
+      "exact_duplicates_within_dataset": 0,
+      "near_duplicates_within_dataset": 0,
+      "conflicting_label_hashes_removed": 0,
+      "usable_after_exact_dedup": 10449,
+      "binary_label_distribution": {
+        "ham_0": 5499,
+        "spam_or_phishing_1": 4950
+      },
+      "original_label_distribution": {
+        "safe": 5499,
+        "scam": 3469,
+        "spam": 1481
+      },
+      "origin_distribution": {
+        "real": 5682,
+        "synthetic": 4767
+      }
+    },
+    {
+      "dataset": "scam_shield_chat_excluded_from_sms",
+      "raw_rows": 5548,
+      "note": "Chat-channel synthetic examples kept separate and excluded from SMS-only training."
+    },
+    {
+      "dataset": "ncsu_phishing_campaigns_en",
+      "raw_rows": 34801,
+      "discarded_invalid_label": 0,
+      "discarded_empty_or_too_short": 0,
+      "usable_before_dedup": 34801,
+      "exact_duplicates_within_dataset": 7098,
+      "near_duplicates_within_dataset": 21991,
+      "conflicting_label_hashes_removed": 0,
+      "usable_after_exact_dedup": 27703,
+      "binary_label_distribution": {
+        "ham_0": 0,
+        "spam_or_phishing_1": 27703
+      },
+      "original_label_distribution": {
+        "phishing": 34801
+      },
+      "origin_distribution": {
+        "real": 27703
+      },
+      "raw_campaign_rows_all_languages": 35128,
+      "raw_sender_log_rows_phishing_messages": 68029,
+      "usable_after_min_4_words_filter": 27616,
+      "note": "NCSU phishing_messages.csv stores sender IDs; phishing_campaigns.csv holds campaign texts & URLs. Filtered to >=90% ASCII & >=4 words as positive-only phishing evaluation corpus (never mixed as balanced train data)."
+    },
+    {
+      "dataset": "mendeley_balanced_2025",
+      "raw_rows": 10191,
+      "discarded_invalid_label": 0,
+      "discarded_empty_or_too_short": 0,
+      "usable_before_dedup": 10191,
+      "exact_duplicates_within_dataset": 2780,
+      "near_duplicates_within_dataset": 2911,
+      "conflicting_label_hashes_removed": 0,
+      "usable_after_exact_dedup": 7411,
+      "binary_label_distribution": {
+        "ham_0": 3393,
+        "spam_or_phishing_1": 4018
+      },
+      "original_label_distribution": {
+        "ham": 3397,
+        "smishing": 3397,
+        "spam": 3397
+      },
+      "origin_distribution": {
+        "synthetic_or_augmented": 7411
+      },
+      "note": "Contains LLM/paraphrase-augmented variants derived from Mishra & Soni. Optional augmentation only; never used as independent test evidence."
+    },
+    {
+      "dataset": "spamassassin_public_corpus",
+      "raw_rows": 3250,
+      "discarded_invalid_label": 0,
+      "discarded_empty_or_too_short": 0,
+      "usable_before_dedup": 3250,
+      "exact_duplicates_within_dataset": 50,
+      "near_duplicates_within_dataset": 68,
+      "conflicting_label_hashes_removed": 0,
+      "usable_after_exact_dedup": 3200,
+      "binary_label_distribution": {
+        "ham_0": 2720,
+        "spam_or_phishing_1": 480
+      },
+      "original_label_distribution": {
+        "easy_ham": 2500,
+        "spam": 500,
+        "hard_ham": 250
+      },
+      "origin_distribution": {
+        "real": 3200
+      },
+      "raw_email_files_excluding_cmds": 3250,
+      "note": "Email corpus kept strictly separate from SMS datasets for channel-specific email evaluation."
+    }
+  ],
+  "ncsu_campaign_summary": {
+    "campaigns_total": 35128,
+    "unique_campaign_messages": 35128,
+    "total_observed_campaign_volume": 68029,
+    "sender_log_rows": 68029,
+    "unique_extracted_domains": 807,
+    "top_20_phishing_domains": [
+      {
+        "domain": "tx.vc",
+        "count": 803
+      },
+      {
+        "domain": "shrtlink.net",
+        "count": 175
+      },
+      {
+        "domain": "qi.lv",
+        "count": 136
+      },
+      {
+        "domain": "ceqasimo.halusyof.com",
+        "count": 71
+      },
+      {
+        "domain": "kvo6.io",
+        "count": 52
+      },
+      {
+        "domain": "sprch.co",
+        "count": 37
+      },
+      {
+        "domain": "hyp.ae",
+        "count": 34
+      },
+      {
+        "domain": "51.fi",
+        "count": 30
+      },
+      {
+        "domain": "lybr.at",
+        "count": 29
+      },
+      {
+        "domain": "pktwn.uk",
+        "count": 28
+      },
+      {
+        "domain": "shor.td",
+        "count": 28
+      },
+      {
+        "domain": "cuti.cc",
+        "count": 27
+      },
+      {
+        "domain": "lihi2.cc",
+        "count": 27
+      },
+      {
+        "domain": "ko.gl",
+        "count": 26
+      },
+      {
+        "domain": "tiny.one",
+        "count": 26
+      },
+      {
+        "domain": "eu-provide.com",
+        "count": 26
+      },
+      {
+        "domain": "e7.al",
+        "count": 26
+      },
+      {
+        "domain": "shunsuke-sakami.yoga",
+        "count": 23
+      },
+      {
+        "domain": "rdv74.com",
+        "count": 22
+      },
+      {
+        "domain": "pxlme.me",
+        "count": 21
+      }
+    ]
+  },
+  "sms_leak_free_splits": {
+    "uci_rows_removed_for_scam_shield_eval_leak_prevention": 890,
+    "mishra_soni_template_overlap_with_uci": 4984,
+    "train": {
+      "total": 29534,
+      "labels": {
+        "1": 18558,
+        "0": 10976
+      },
+      "by_dataset": {
+        "scam_shield_sms": 25864,
+        "uci_sms": 3418,
+        "mendeley_mishra_soni": 252
+      },
+      "by_origin": {
+        "real": 12722,
+        "synthetic": 11584,
+        "translated": 5228
+      }
+    },
+    "val": {
+      "total": 1983,
+      "labels": {
+        "1": 1129,
+        "0": 854
+      },
+      "by_dataset": {
+        "scam_shield_sms": 1558,
+        "uci_sms": 425
+      },
+      "by_origin": {
+        "real": 1983
+      }
+    },
+    "test": {
+      "total": 2055,
+      "labels": {
+        "1": 1180,
+        "0": 875
+      },
+      "by_dataset": {
+        "scam_shield_sms": 1558,
+        "uci_sms": 426,
+        "mendeley_mishra_soni": 71
+      },
+      "by_origin": {
+        "real": 2055
+      }
+    },
+    "zero_hash_leakage_verified": true,
+    "zero_template_leakage_verified": true,
+    "balanced_2025_augmentation": {
+      "total_usable": 7411,
+      "template_overlap_with_mishra_soni": 4109,
+      "removed_due_to_eval_overlap": 1347,
+      "retained_optional_augmentation_rows": 6064
+    }
+  },
+  "email_experiment_corpus": {
+    "total_rows": 13649,
+    "by_dataset": {
+      "scam_shield_email": 10449,
+      "spamassassin_public_corpus": 3200
+    },
+    "labels": {
+      "0": 8219,
+      "1": 5430
+    }
+  }
+}

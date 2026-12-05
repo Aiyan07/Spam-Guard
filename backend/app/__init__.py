@@ -1,0 +1,1 @@
+"""SpamGuard FastAPI application package."""

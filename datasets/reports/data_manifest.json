@@ -1,0 +1,140 @@
+{
+  "datasets": [
+    {
+      "id": "uci_sms",
+      "name": "UCI SMS Spam Collection v.1",
+      "channel": "sms",
+      "license": "CC BY 4.0",
+      "source_url": "https://archive.ics.uci.edu/dataset/228/sms",
+      "role": "Benchmark SMS corpus (train + val + test)",
+      "raw_rows": 5574,
+      "usable_rows": 5159,
+      "ham_count": 4517,
+      "spam_count": 642,
+      "limitations": "2011/2012 UK & Singapore corpus; lacks modern HTTPS smishing, UPI, KYC, and delivery scams."
+    },
+    {
+      "id": "mendeley_mishra_soni",
+      "name": "SMS Phishing Dataset (Mishra & Soni, 2022)",
+      "channel": "sms",
+      "license": "CC BY 4.0",
+      "source_url": "https://data.mendeley.com/datasets/f45bkkt8pr/1",
+      "role": "SMS ham/spam/smishing benchmark (overlaps heavily with UCI; deduplicated)",
+      "raw_rows": 5971,
+      "usable_rows": 5831,
+      "ham_count": 4834,
+      "spam_count": 997,
+      "limitations": "Reuses ~4.8k UCI messages plus ~638 smishing examples; casing variants in LABEL column."
+    },
+    {
+      "id": "scam_shield_sms",
+      "name": "Scam-Shield SMS (SMS channel filtered)",
+      "channel": "sms",
+      "license": "CC BY 4.0 (mixed upstream sources)",
+      "source_url": "https://huggingface.co/datasets/rasheq/scam-shield-sms",
+      "role": "Modern multi-origin SMS dataset; val/test are strictly real messages; train includes real + translated + synthetic",
+      "raw_rows": 32385,
+      "usable_rows": 32385,
+      "ham_count": 12240,
+      "spam_count": 20145,
+      "limitations": "Masks phone/long numbers as <PHONE_NUMBER>/<NUMBER> and ~30% of URLs as <URL>; chat & email channels excluded from SMS model."
+    },
+    {
+      "id": "ncsu_sms_phishing",
+      "name": "NCSU SMS Phishing Dataset (Nahapetyan et al., 2024)",
+      "channel": "sms",
+      "license": "Research release (see LICENSE in repository)",
+      "source_url": "https://github.com/wspr-ncsu/sms-phishing",
+      "role": "Positive-only phishing recall & campaign URL pattern analysis (never used as balanced train set)",
+      "raw_rows": 34801,
+      "usable_rows": 27616,
+      "ham_count": 0,
+      "spam_count": 27616,
+      "limitations": "Positive-only phishing corpus with gateway campaign duplicates (68,029 rows -> 4,138 unique texts)."
+    },
+    {
+      "id": "mendeley_balanced_2025",
+      "name": "Balanced Spam and Smishing Dataset 2025 (Munoz & Islam)",
+      "channel": "sms",
+      "license": "CC BY 4.0",
+      "source_url": "https://data.mendeley.com/datasets/vmg875v4xs/1",
+      "role": "Optional synthetic/paraphrased augmentation only; never used as independent test evidence",
+      "raw_rows": 10191,
+      "usable_rows": 7411,
+      "ham_count": 3393,
+      "spam_count": 4018,
+      "limitations": "Derived from Mishra & Soni via LLM/synonym paraphrasing to balance classes."
+    },
+    {
+      "id": "spamassassin_email",
+      "name": "SpamAssassin Public Mail Corpus",
+      "channel": "email",
+      "license": "Public research corpus (copyright remains with original authors)",
+      "source_url": "https://spamassassin.apache.org/old/publiccorpus/readme.html",
+      "role": "Separate email-channel classification experiment (excluded from SMS classifier)",
+      "raw_rows": 3250,
+      "usable_rows": 3200,
+      "ham_count": 2720,
+      "spam_count": 480,
+      "limitations": "2002-2003 email corpus with mailing-list headers; kept isolated from SMS model."
+    }
+  ],
+  "splits": {
+    "uci_rows_removed_for_scam_shield_eval_leak_prevention": 890,
+    "mishra_soni_template_overlap_with_uci": 4984,
+    "train": {
+      "total": 29534,
+      "labels": {
+        "1": 18558,
+        "0": 10976
+      },
+      "by_dataset": {
+        "scam_shield_sms": 25864,
+        "uci_sms": 3418,
+        "mendeley_mishra_soni": 252
+      },
+      "by_origin": {
+        "real": 12722,
+        "synthetic": 11584,
+        "translated": 5228
+      }
+    },
+    "val": {
+      "total": 1983,
+      "labels": {
+        "1": 1129,
+        "0": 854
+      },
+      "by_dataset": {
+        "scam_shield_sms": 1558,
+        "uci_sms": 425
+      },
+      "by_origin": {
+        "real": 1983
+      }
+    },
+    "test": {
+      "total": 2055,
+      "labels": {
+        "1": 1180,
+        "0": 875
+      },
+      "by_dataset": {
+        "scam_shield_sms": 1558,
+        "uci_sms": 426,
+        "mendeley_mishra_soni": 71
+      },
+      "by_origin": {
+        "real": 2055
+      }
+    },
+    "zero_hash_leakage_verified": true,
+    "zero_template_leakage_verified": true,
+    "balanced_2025_augmentation": {
+      "total_usable": 7411,
+      "template_overlap_with_mishra_soni": 4109,
+      "removed_due_to_eval_overlap": 1347,
+      "retained_optional_augmentation_rows": 6064
+    }
+  }
+}
